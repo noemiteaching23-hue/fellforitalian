@@ -494,8 +494,25 @@ footer .tagline-foot{opacity:.75;font-size:13px;margin-top:4px;display:block}
       <h2>Get the free guide</h2>
       <p>Tell me where to send it, and it's yours.</p>
 
-      <a class="btn btn-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeyrLneDGpWiO09XUZ6qEiwJuAZxvtsl9baehLJlCauvTzxSQ/viewform">Send me the guide →</a>
-      <p class="privacy">No spam, ever. Just Italian you'll actually use, and the occasional note from me.</p>
+<form class="signup-form" id="signup-form" action="https://app.kit.com/forms/10259102/subscriptions" method="post">
+  <input type="email" name="email_address" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+  <button class="btn" type="submit">Send me the guide →</button>
+</form>
+<p id="signup-thanks" style="display:none;font-size:15px;color:var(--green-deep);font-weight:700;margin:4px 0 0">Almost there! Check your inbox 💌<br><span style="font-weight:400">Click the button in my email and the guide is yours.</span></p>
+<script>
+(function(){
+  var f = document.getElementById('signup-form');
+  var t = document.getElementById('signup-thanks');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var b = f.querySelector('button');
+    b.disabled = true; b.textContent = 'Sending…';
+    fetch(f.action, {method:'POST', body:new FormData(f), headers:{'Accept':'application/json'}})
+      .then(function(r){ if(!r.ok) throw 0; f.style.display='none'; t.style.display='block'; })
+      .catch(function(){ f.submit(); });
+  });
+})();
+</script>      <p class="privacy">No spam, ever. Just Italian you'll actually use, and the occasional note from me.</p>
     </div>
   </div>
 </header>
